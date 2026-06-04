@@ -1,0 +1,22 @@
+{
+  "name": "postgres-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "debezium",
+    "database.password": "dbz",
+    "database.dbname": "ecommerce",
+    "topic.prefix": "ecommerce",
+    "publication.name": "ecommerce_pub",
+    "publication.autocreate.mode": "filtered",
+    "plugin.name": "pgoutput",
+    "slot.name": "debezium_slot",
+    "snapshot.mode": "initial",
+    "slot.drop.on.stop": "false",
+    "tombstones.on.delete": "false",
+    "table.include.list": "public.products",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false"
+  }
+}
